@@ -471,7 +471,7 @@ body { padding-top: 62px; padding-bottom: 76px; }
   </div>
 </div>
 
-<script src="hcp_data.js"></script>
+<script src="hcp_data.js?v=202615"></script>
 <script>
 const STORE_KEY = 'fac_hcp_tudors_tour_v1';
 let state = Object.assign({
@@ -602,21 +602,21 @@ function renderDrawerStops() {
   }).join('');
 }
 
-/* Interactive Bird's-Eye Palace Map (Leonard Knyff, c.1702–14, Public Domain) */
+/* Interactive Tudor Principal Floor Plan (Henry VIII's Hampton Court Palace, Public Domain) */
 function renderPalaceMapSvg() {
   const pins = [
-    {id:1,  x:292, y:134, lbl:'1. West Front',    lx:292, ly:112},
-    {id:2,  x:334, y:152, lbl:'2. Base Court',    lx:334, ly:131},
-    {id:3,  x:376, y:174, lbl:'3. Clock Court',   lx:376, ly:198},
-    {id:4,  x:326, y:198, lbl:'4. Wolsey Rooms',  lx:276, ly:218},
-    {id:5,  x:410, y:168, lbl:'5. Great Hall',    lx:410, ly:146},
-    {id:6,  x:444, y:196, lbl:'6. Watching Ch.',  lx:494, ly:180},
-    {id:7,  x:396, y:212, lbl:'7. Council Ch.',   lx:348, ly:234},
-    {id:8,  x:430, y:252, lbl:'8. Lost Privy Ch.',lx:430, ly:278},
-    {id:9,  x:476, y:208, lbl:'9. Haunted Gal.',  lx:536, ly:206},
-    {id:10, x:504, y:228, lbl:'10. Chapel Royal', lx:562, ly:230},
-    {id:11, x:456, y:148, lbl:'11. Kitchens',     lx:508, ly:146},
-    {id:12, x:566, y:260, lbl:'12. Tennis Court', lx:628, ly:264}
+    {id:1,  x:152, y:342, lbl:'1. West Front, Moat & Great Gatehouse'},
+    {id:2,  x:312, y:356, lbl:'2. Base Court'},
+    {id:3,  x:480, y:362, lbl:'3. Anne Boleyn\'s Gateway & Clock Court'},
+    {id:4,  x:518, y:526, lbl:'4. The Wolsey Rooms & Wolsey Closet'},
+    {id:5,  x:504, y:248, lbl:'5. The Great Hall'},
+    {id:6,  x:608, y:215, lbl:'6. Great Watching Chamber & Horn Room'},
+    {id:7,  x:724, y:146, lbl:'7. The Council Chamber'},
+    {id:8,  x:752, y:424, lbl:'8. Threshold of the Lost Privy Chamber (Cloister Green Court)'},
+    {id:9,  x:716, y:232, lbl:'9. The Haunted Gallery & Processional Route'},
+    {id:10, x:810, y:250, lbl:'10. The Royal Pew & Chapel Royal'},
+    {id:11, x:434, y:102, lbl:'11. Henry VIII\'s Tudor Kitchens & Master Carpenter\'s Court'},
+    {id:12, x:822, y:34,  lbl:'12. The Real Tennis Court & Tilt Yard'}
   ];
   const pathPts = pins.map(p => `${p.x},${p.y}`).join(' ');
   const pinHtml = pins.map(p => {
@@ -624,29 +624,22 @@ function renderPalaceMapSvg() {
     const fill = done ? '#047857' : (p.id === 8 ? '#d97706' : '#991b1b');
     return `<g class="map-pin" onclick="openStop(${p.id})">
       <title>Stop ${p.id}: ${p.lbl}</title>
-      <circle cx="${p.x}" cy="${p.y}" r="11.5" fill="${fill}" stroke="#ffffff" stroke-width="2.2"/>
-      <text x="${p.x}" y="${p.y+3.8}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">${p.id}</text>
+      <circle cx="${p.x}" cy="${p.y}" r="16" fill="${fill}" stroke="#ffffff" stroke-width="2.8"/>
+      <text x="${p.x}" y="${p.y+5.2}" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">${p.id}</text>
     </g>`;
   }).join('');
-  return `<div class="map-wrap"><svg viewBox="0 0 870 319" xmlns="http://www.w3.org/2000/svg">
-    <image href="images/hcp_birdseye_map.jpg" x="0" y="0" width="870" height="319" preserveAspectRatio="xMidYMid slice"/>
+  return `<div class="map-wrap"><svg viewBox="0 0 1024 624" xmlns="http://www.w3.org/2000/svg">
+    <image href="images/hcp_henry8_plan.jpg" x="0" y="0" width="1024" height="624" preserveAspectRatio="xMidYMid meet"/>
     <!-- Subtle route shadow + golden dashed walking path -->
-    <polyline points="${pathPts}" fill="none" stroke="rgba(15,23,42,.75)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <polyline points="${pathPts}" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
-    <!-- Orientation callouts -->
-    <rect x="12" y="10" width="218" height="24" rx="6" fill="rgba(27,54,93,.86)"/>
-    <text x="121" y="26" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">RIVER THAMES (South-West)</text>
-    <rect x="618" y="10" width="240" height="24" rx="6" fill="rgba(27,54,93,.86)"/>
-    <text x="738" y="26" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Tap any numbered pin to open Stop</text>
-    <rect x="330" y="286" width="232" height="23" rx="6" fill="rgba(180,134,40,.92)"/>
-    <text x="446" y="301" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">Stop 8 = Wren's 1689 Baroque Court (Lost Privy Ch.)</text>
+    <polyline points="${pathPts}" fill="none" stroke="rgba(15,23,42,.78)" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="${pathPts}" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-dasharray="8,5" stroke-linejoin="round" stroke-linecap="round"/>
     ${pinHtml}
   </svg>
   <div class="map-legend">
     <span><i class="leg-dot" style="background:#991b1b"></i>Surviving Tudor Stop (1–7, 9–12)</span>
-    <span><i class="leg-dot" style="background:#d97706"></i>Stop 8: Lost Privy Chamber Site</span>
+    <span><i class="leg-dot" style="background:#d97706"></i>Stop 8: Lost Privy Chamber (Cloister Green Court)</span>
     <span><i class="leg-dot" style="background:#047857"></i>Visited Stop</span>
-    <span style="margin-left:auto;font-style:italic">Base view: Leonard Knyff, c.1702–14 (Public Domain)</span>
+    <span style="margin-left:auto;font-style:italic">Base plan: Henry VIII Principal Floor Plan (Public Domain, Wikimedia Commons)</span>
   </div></div>`;
 }
 
@@ -934,3 +927,4 @@ render();
 </script>
 </body>
 </html>
+
